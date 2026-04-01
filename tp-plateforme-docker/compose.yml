@@ -1,0 +1,67 @@
+name: tp-plateforme-docker
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: tp-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/html:/usr/share/nginx/html:ro
+      - nginx_logs:/var/log/nginx
+    networks:
+      - front_net
+
+  whoami:
+    image: traefik/whoami:v1.11
+    container_name: tp-whoami
+    networks:
+      - front_net
+      - back_net
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: tp-uptime-kuma
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks:
+      - front_net
+      - back_net
+
+  dozzle:
+    image: amir20/dozzle:v8.12.9
+    container_name: tp-dozzle
+    ports:
+      - "9999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - DOZZLE_LEVEL=info
+    networks:
+      - front_net
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: tp-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - back_net
+
+networks:
+  front_net:
+    name: tp_front_net
+  back_net:
+    name: tp_back_net
+
+volumes:
+  uptime_kuma_data:
+    name: tp_uptime_kuma_data
+  redis_data:
+    name: tp_redis_data
+  nginx_logs:
+    name: tp_nginx_logs

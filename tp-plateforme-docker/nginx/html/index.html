@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TP — Mini plateforme Docker</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; line-height: 1.5; }
+      .card { max-width: 900px; padding: 1.5rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; }
+      code { padding: 0.15rem 0.35rem; border-radius: 6px; background: rgba(127,127,127,.15); }
+      ul { margin-top: .25rem; }
+      .urls a { text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>TP — Mini plateforme Docker prête à l’emploi</h1>
+      <p>
+        Page d’entrée servie par <strong>Nginx</strong> (port <code>8080</code>).
+      </p>
+
+      <h2>Services</h2>
+      <ul>
+        <li><strong>nginx</strong> — page d’accueil + reverse proxy</li>
+        <li><strong>whoami</strong> — backend de test (nom du conteneur, IP, headers)</li>
+        <li><strong>uptime-kuma</strong> — supervision</li>
+        <li><strong>dozzle</strong> — visualisation des logs</li>
+        <li><strong>redis</strong> — service interne (non exposé)</li>
+      </ul>
+
+      <h2>URLs d’accès</h2>
+      <ul class="urls">
+        <li>Accueil : <a href="/">/</a> (vous êtes ici)</li>
+        <li>Whoami (reverse proxy) : <a href="/whoami/">/whoami/</a></li>
+        <li>Uptime Kuma : <a href="http://localhost:3001" target="_blank" rel="noreferrer">http://localhost:3001</a></li>
+        <li>Dozzle : <a href="http://localhost:9999" target="_blank" rel="noreferrer">http://localhost:9999</a></li>
+      </ul>
+
+      <p>
+        <em>Note :</em> Redis n’est volontairement pas accessible depuis le navigateur.
+      </p>
+    </main>
+  </body>
+</html>
